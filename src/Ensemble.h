@@ -4,8 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
-typedef enum { VIDE, READY, OCCUPE } hash_etat_t; 
+//voir rapport pour explication de choix de cette structure  
+typedef enum { VIDE, OCCUPE } hash_etat_t; 
 // Définition du noeud de la table de hachage
 typedef struct hashset_node {
     void* cle;
@@ -13,7 +13,7 @@ typedef struct hashset_node {
     hash_etat_t etat ; //etat de notre case 
 } hashset_node_t;
 
-// on prend on considération les collisions 
+// on prend on considération les collisions pour avoir un code plus efficace et pas d'erreur de segmentation
 
 
 // Définition de la table de hachage
@@ -22,7 +22,6 @@ typedef struct {
     int nombrecase;
     unsigned int (*hash_fonction)(const void*); //fonction de hashage qui sera adapté à notre cas de dictionnaire 
     int (*key_comparaison)(const void*, const void*);
-    //void(*free_data)(void *); 
     void *(*key_suppresion)(void *);       
     void (*key_print)(void *, FILE *);     
     unsigned int taille ; //taille du tableau 
