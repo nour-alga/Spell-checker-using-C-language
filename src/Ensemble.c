@@ -53,7 +53,6 @@ void  redimentionnement(unsigned int factor, hashset_t tab) {
     printf("redimentionnement de la table de facteur %d avec succes\n" , factor );
 }
 
-
 // Fonction d'ajout d'un élément dans la table de hachage
 void hashset_put(void *clee, hashset_t tab) {
     // Des que notre table de hashage est rempli de 60 prc on commence notre redimentionnement ok ! 
@@ -93,17 +92,37 @@ int cle_is_in_hashset(void *clee, hashset_t tab) {
     while (tab->cases[index].etat != VIDE) {
         if (tab->cases[index].etat == OCCUPE &&
             tab->key_comparaison(tab->cases[index].cle, clee) == 0) {
+           // printf("cle retrouver ");
             return 1; // Clé trouvée
-            printf("cle retrouver ");
+            
         }
         index = (index + 1) % tab->taille;
         if (index == limite) {
             break;
         }
-    }
+    }  
+    //printf("cle n'appartient pas "); 
     return 0; // Clé introuvable
-    printf("cle n'appartient pas "); 
 }
+void hashset_free(hashset_t tab) {
+    if (!tab) return;
+
+    // Libérer chaque élément du tab
+    for (unsigned int i = 0; i < tab->taille; i++) {
+        if (tab->cases[i].etat == OCCUPE) {
+            // Libérer la clé associée
+            tab->key_suppresion(tab->cases[i].cle);
+        }
+    }
+
+    // Libérer la table de hachage elle-même
+    free(tab->cases);
+    // Libérer la structure du tab
+    free(tab);
+}
+
+
+
 void hashset_printf(hashset_t table) {
     for (unsigned int i = 0; i < table->taille; i++) {
         if (table->cases[i].etat == OCCUPE) {
