@@ -1,8 +1,13 @@
-#include "../include/dico.h"
-int main() {
+#include "dico.h"
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "Usage: %s <dictionary_file> <text_file>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
     clock_t start_time = clock();
-    const char* fichier_dictionnaire = "../data/dict1.txt";
-    const char* fichier_texte = "../data/text1.txt";
+    const char* fichier_dictionnaire = argv[1];
+    const char* fichier_texte = argv[2];
     Dictionnaire dict = createDictionnaire(1000, fprint_dict, delete_dict, equal_dict);
 
     Motsnonappartenant(fichier_texte, fichier_dictionnaire,dict , fprint_dict, delete_dict, equal_dict);
@@ -14,6 +19,4 @@ int main() {
     // Afficher le temps d'exÃ©cution
     printf("Temps d'exÃ©cution : %.2f secondes\n", execution_time);
     return 0 ; 
-
-    return 0;
 }

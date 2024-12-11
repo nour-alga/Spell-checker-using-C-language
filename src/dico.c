@@ -1,4 +1,4 @@
-#include "../include/dico.h"
+#include "dico.h"
 //  on a effectuer des modification et on aimerais pas affecter les autres methode 
 int newlecture(FILE* fp, char* mot) {
     char inter[512];

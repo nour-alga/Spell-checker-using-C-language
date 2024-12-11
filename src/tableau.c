@@ -1,4 +1,4 @@
-#include "../include/tableau.h"
+#include "tableau.h"
 //creation de dictionnaire en utilisant la générecité 
 Dictionnaire createDictionnaire(size_t initial_size, 
                                 void (*fprint_dict)(void *, FILE *), 

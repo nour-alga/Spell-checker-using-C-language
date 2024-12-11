@@ -1,6 +1,6 @@
 #ifndef DICO_H
 #define DICO_H
-#include "tab1.h"
+#include "tableau.h"
 #include <ctype.h>
 #include <time.h>
 int newlecture(FILE* fp, char* mot);

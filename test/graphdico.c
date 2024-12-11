@@ -1,4 +1,4 @@
-#include "../include/dico.h"
+#include "dico.h"
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
