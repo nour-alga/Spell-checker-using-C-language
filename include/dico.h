@@ -19,5 +19,10 @@ void Motsnonappartenant(const char* fichier_texte, const char* fichier_dictionna
 void fprint_dict(void* elem, FILE* fp);
 void delete_dict(void* elem);
 int equal_dict(const void* a, const void* b) ;
+Dictionnaire charger_dictionnairek(FILE* fp, 
+                                  void (*fprint_dict)(void *, FILE *), 
+                                  void (*delete_dict)(void *), 
+                                  int (*equal_dict)(const void *, const void *),
+                                  int k);
                       
 #endif 
