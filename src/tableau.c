@@ -1,4 +1,5 @@
 #include "../include/tableau.h"
+//creation de dictionnaire en utilisant la générecité 
 Dictionnaire createDictionnaire(size_t initial_size, 
                                 void (*fprint_dict)(void *, FILE *), 
                                 void (*delete_dict)(void *), 
@@ -21,6 +22,7 @@ Dictionnaire createDictionnaire(size_t initial_size,
     dict->equal_dict = equal_dict;
     return dict;
 }
+//ajout d'element dans le Dictionnaire 
 
 Dictionnaire Dictionary_append(void *e, Dictionnaire dict) {
     if (dict->actual_size == dict->max_size) {
@@ -35,7 +37,7 @@ Dictionnaire Dictionary_append(void *e, Dictionnaire dict) {
     dict->data[dict->actual_size++] = e;
     return dict;
 }
-
+//afficher le dictionnaire 
 void print_dictionnary(Dictionnaire t){
   for(int i=0; i<t->actual_size; i++){
     t->fprint_dict(t->data[i],stdout);
@@ -43,7 +45,8 @@ void print_dictionnary(Dictionnaire t){
   }
   printf("\n");
 }
-int is_in_dictionnaire(const void *e, Dictionnaire dict) {
+// s'assurer ou pas si un element appart au dict 
+int is_in_dictionnaire( const void *e, Dictionnaire dict) {
     if (!dict) return -1;
     for (size_t i = 0; i < dict->actual_size; i++) {
         if (dict->equal_dict(e, dict->data[i])) {
