@@ -1,4 +1,4 @@
-#include "dict_ensemble.h"
+#include "../include/dict_ensemble.h"
 
 // Fonction de hachage pour les chaînes de caractères
 unsigned int hash_function(const void *key) {
@@ -36,7 +36,7 @@ void *key_suppresion(void *key) {
     return NULL;
 }
 // Fonction pour lire le fichier et ajouter chaque ligne dans la table de hachage
-void load_dictionnaire (const char *filename, hashset_t tab) {
+void remplissage(const char *filename, hashset_t tab) {
     FILE *file = fopen(filename, "r");
     if (!file) {
         perror("Erreur d'ouverture du fichier");
@@ -82,7 +82,7 @@ void extraire_mots_non_dictionnaire(const char *texte, hashset_t dictionnaire) {
     // Délimiteurs pour extraire les mots (ponctuations et espaces)
     const char *delimiteurs = " ,.:;!-?\"'()\n\t";
 
-    // Créer un ensemble pour garder trace des mots déjà affichés
+    // Créer un ensemble pour garder trace des mots déjà affichés et eviter double affichacge ok 
     hashset_t mots_affiches = hashset_new(10, hash_function, key_comparaison, key_suppresion, key_print);
 
     char *mot = strtok(copie, delimiteurs);
@@ -107,7 +107,31 @@ void extraire_mots_non_dictionnaire(const char *texte, hashset_t dictionnaire) {
     hashset_free(mots_affiches); // Libérer la mémoire du set des mots affichés
     free(copie); // Libérer la mémoire allouée pour la copie du texte
 }
+//pour le dessin des graphes 
+void load_dictionnaire(const char *filename, hashset_t tab, int k) {
+    FILE *file = fopen(filename, "r");
+    if (!file) {
+        perror("Erreur d'ouverture du fichier");
+        exit(EXIT_FAILURE);
+    }
 
+    char line[256];  // Buffer pour lire chaque ligne
+    int count = 0;   // Compteur pour suivre le nombre de lignes lues
+    while (fgets(line, sizeof(line), file) && count < k) {
+        // Retirer le caractère de nouvelle ligne s'il est présent
+        line[strcspn(line, "\n")] = '\0'; 
+
+        // Créer une copie de la chaîne et l'ajouter à la table de hachage
+        char *word = strdup(line);
+        if (word) {
+            hashset_put(word, tab);
+        }
+
+        count++;  // Incrémenter le compteur de lignes lues
+    }
+
+    fclose(file);
+}
 
 char *lire_fichier(const char *filename) {
     FILE *file = fopen(filename, "r");
@@ -136,21 +160,3 @@ char *lire_fichier(const char *filename) {
 
     return contenu;
 }
-
-int main() {
-    hashset_t dictionnaire = hashset_new(10, hash_function, key_comparaison, key_suppresion, key_print);
-
-    // Charger le dictionnaire à partir d'un fichier
-    load_dictionnaire("../data/dico1.txt", dictionnaire);
-    //hashset_printf (dictionnaire);
-
-    // Exemple de texte à analyser
-   char *texte = lire_fichier("../data/textsansaccent.txt");
-    // Extraire et afficher les mots qui ne sont pas dans le dictionnaire
-    extraire_mots_non_dictionnaire(texte, dictionnaire);
-   //int x = cle_is_in_hashset ("abaissainour", dictionnaire);
-   //printf("%d", x);
-
-    return 0;
- 
-    }
