@@ -99,6 +99,31 @@ int lecture(FILE* fp, char* mot) {
 }
 
 
+int verifierTexte(TrieNode *dictionary, const char *textFilePath) {
+    FILE *text_file = fopen(textFilePath, "r");
+    if (!text_file) {
+        perror("Failed to open text file");
+        return EXIT_FAILURE;
+    }
+
+    char word[512];
+
+    // Vérification du texte
+    printf("Mots absents du dictionnaire :\n");
+    while (lecture(text_file, word)) {
+        if (!search(dictionary, word)) {
+            printf("%s\n", word);
+        }
+    }
+
+    fclose(text_file);
+
+    return EXIT_SUCCESS;
+}
+
+
+
+
 // Fonction récursive pour afficher les mots stockés dans le Trie
 void displayTrie(TrieNode *root, char *prefix, int depth) {
     if (root->isEndOfWord) {

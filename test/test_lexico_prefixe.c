@@ -14,13 +14,6 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    FILE *text_file = fopen(argv[2], "r");
-    if (!text_file) {
-        perror("Failed to open text file");
-        fclose(dict_file);
-        return EXIT_FAILURE;
-    }
-
     // Construction de l'arbre de dictionnaire
     tree_t dictionary = NULL;
     char word[512];
@@ -29,17 +22,7 @@ int main(int argc, char *argv[]) {
     }
     fclose(dict_file);
 
-    
-
-    // Vérification du texte
-    printf("Mots absents du dictionnaire :\n");
-    while (lecture(text_file, word)) {
-        if (!search_word(dictionary, word)) {
-            printf("%s\n", word);
-        }
-    }
-    
-    fclose(text_file);
+    verifTexte(dictionary, argv[2]);
 
 
     // Libération de la mémoire

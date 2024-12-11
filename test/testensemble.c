@@ -3,7 +3,7 @@
 int main() {
     hashset_t dictionnaire = hashset_new(10, hash_function, key_comparaison, key_suppresion, key_print);
 
-    // Charger le dictionnaire à partir d'un fichier
+    // Charger le dictuionnaire à partir d'un fichier
     remplissage("../data/dict1.txt", dictionnaire);
     //hashset_printf (dictionnaire);
 

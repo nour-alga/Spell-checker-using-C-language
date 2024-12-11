@@ -20,6 +20,8 @@ bool search(TrieNode *root, const char *word);
 void freeTrie(TrieNode *root);
 int lecture(FILE* fp, char* mot);
 
+int verifierTexte(TrieNode *dictionary, const char *textFilePath);
+
 void displayTrie(TrieNode *root, char *prefix, int depth);
 void printTrie(TrieNode *root);
 

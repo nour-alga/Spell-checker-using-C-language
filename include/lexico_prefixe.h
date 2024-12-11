@@ -21,12 +21,7 @@ int search_word(tree_t root, const char *word);
 void display_tree(tree_t root, char *buffer, int depth);
 void free_tree(tree_t root);
 int lecture(FILE* fp, char* mot);
-/*
-void display_words_with_prefix(tree_t root, char *buffer, int depth);
-void display_words_starting_with(tree_t root, char prefix);
 
-*/
-
-
+int verifTexte(tree_t dictionary, const char *textFilePath);
 
 #endif

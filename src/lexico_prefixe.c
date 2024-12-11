@@ -44,16 +44,7 @@ void add_word(tree_t *root, const char *word) {
         // Avancer dans le mot
         word++;
     }
-/*
-    // Vérifier si le mot à déjà été ajouté et donc son noeud final '\0' existe
-    tree_t sibling = current->sons;
-    while (sibling != NULL) {
-        if (sibling->value == '\0') {
-            return; // Le mot est déjà terminé, rien à ajouter
-        }
-        sibling = sibling->brothers;
-    }
-*/
+
     // Ajouter un noeud final '\0'
     if (current->sons == NULL) {
         current->sons = create_node('\0');
@@ -73,7 +64,6 @@ void add_word(tree_t *root, const char *word) {
 int search_word(tree_t root, const char *word) {
     while (root != NULL) {
         // Parcourir les frères pour trouver la lettre
-        char lettre= *word;
         while (root != NULL && tolower(root->value) != tolower(*word)) {
             root = root->brothers;
         }
@@ -147,68 +137,24 @@ int lecture(FILE* fp, char* mot) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-
-void display_words_with_prefix(tree_t root, char *buffer, int depth) {
-    if (root == NULL) {
-        return;
+int verifTexte(tree_t dictionary, const char *textFilePath) {
+    FILE *text_file = fopen(textFilePath, "r");
+    if (!text_file) {
+        perror("Failed to open text file");
+        return EXIT_FAILURE;
     }
 
-    // Ajouter le caractère courant au buffer
-    buffer[depth] = root->value;
+    char word[512];
 
-    if (root->value == '\0') {
-        // Si le nœud est un marqueur de fin, afficher le mot
-        buffer[depth] = '\0'; // Terminer la chaîne
-        printf("%s\n", buffer);
-    } else {
-        // Parcourir les fils (lettres suivantes du mot)
-        display_words_with_prefix(root->sons, buffer, depth + 1);
+    // Vérification du texte
+    printf("Mots absents du dictionnaire :\n");
+    while (lecture(text_file, word)) {
+        if (!search_word(dictionary, word)) {
+            printf("%s\n", word);
+        }
     }
 
-    // Parcourir les frères (autres mots ou variantes à ce niveau)
-    display_words_with_prefix(root->brothers, buffer, depth);
+    fclose(text_file);
+
+    return EXIT_SUCCESS;
 }
-
-// Fonction pour trouver la partie de l'arbre qui commence par une lettre spécifique
-void display_words_starting_with(tree_t root, char prefix) {
-    // Chercher la branche correspondant au préfixe
-    while (root != NULL && tolower(root->value) != tolower(prefix)) {
-        root = root->brothers;
-    }
-
-    if (root == NULL) {
-        printf("Aucun mot ne commence par '%c'\n", prefix);
-        return;
-    }
-
-    // Buffer pour construire les mots
-    char buffer[512] = {0};
-    buffer[0] = prefix;
-
-    // Parcourir les sous-arbres à partir de ce nœud
-    display_words_with_prefix(root->sons, buffer, 1);
-}
-
-*/
