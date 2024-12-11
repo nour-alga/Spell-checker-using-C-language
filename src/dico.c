@@ -50,7 +50,7 @@ Dictionnaire charger_dictionnaire(FILE* fp,
 
 //choix de tri justifier dans le rapport 
 //Tri par fusion 
-void merge(void** data, int left, int mid, int right, int (*equal_dict)(const void *, const void *)) {
+/*void merge(void** data, int left, int mid, int right, int (*equal_dict)(const void *, const void *)) {
     int n1 = mid - left + 1;
     int n2 = right - mid;
 
@@ -66,6 +66,42 @@ void merge(void** data, int left, int mid, int right, int (*equal_dict)(const vo
 
     while (i < n1) data[k++] = L[i++];
     while (j < n2) data[k++] = R[j++];
+}*/
+//choix de tri justifier dans le rapport 
+//Tri par fusion 
+void merge(void** data, int left, int mid, int right, int (*equal_dict)(const void*,const  void*)) {
+ int p1 = mid - left + 1;
+ int p2 = right - mid;
+
+ // Allocation dynamique pour regler le probleme de memoir 
+ void** m1= malloc(p1 * sizeof(void*));
+ void** m2 = malloc(p2 * sizeof(void*)); //R
+
+ if (!m1 || !m2) {
+ perror("Erreur d'allocation de mÃ©moire");
+ exit(EXIT_FAILURE);
+ }
+
+ // Copie des Ã©lÃ©ments dans m1 et m2
+ for (int i = 0; i < p1; i++) m1[i] = data[left + i];
+ for (int j = 0; j < p2; j++) m2[j] = data[mid + 1 + j];
+
+ int i = 0, j = 0, k = left;
+ while (i < p1 && j < p2) {
+ if (equal_dict(m1[i], m2[j]) <= 0) {
+ data[k++] = m1[i++];
+ } else {
+ data[k++] = m2[j++];
+ }
+ }
+
+ // Copie des Ã©lÃ©ments restants
+ while (i < p1) data[k++] = m1[i++];
+ while (j < p2) data[k++] = m2[j++];
+
+ // LibÃ©ration de la mÃ©moire allouÃ©e
+ free(m1);
+ free(m2);
 }
 
 void merge_sort(void** data, int left, int right, int (*equal_dict)(const void *, const void *)) {
