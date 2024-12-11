@@ -47,6 +47,40 @@ Dictionnaire charger_dictionnaire(FILE* fp,
     fclose(fp);
     return dict;
 }
+//fonction pour le graph 
+Dictionnaire charger_dictionnairek(FILE* fp, 
+                                  void (*fprint_dict)(void *, FILE *), 
+                                  void (*delete_dict)(void *), 
+                                  int (*equal_dict)(const void *, const void *),
+                                  int k) {
+    if (!fp) {
+        perror("Erreur : fichier non valide");
+        exit(EXIT_FAILURE);
+    }
+
+    if (k <= 0) {
+        fprintf(stderr, "Erreur : nombre d'éléments à charger doit être supérieur à 0\n");
+        exit(EXIT_FAILURE);
+    }
+
+    Dictionnaire dict = createDictionnaire(1000, fprint_dict, delete_dict, equal_dict);
+    char mot[512];
+    int compteur = 0;
+
+    while (compteur < k && newlecture(fp, mot)) {
+        char* mot_copy = strdup(mot);
+        if (!mot_copy) {
+            perror("Erreur : Échec de l'allocation de mémoire pour le mot");
+            Dictionary_free(dict);
+            exit(EXIT_FAILURE);
+        }
+        Dictionary_append(mot_copy, dict);
+        compteur++;
+    }
+
+    //fclose(fp);
+    return dict;
+}
 
 //choix de tri justifier dans le rapport 
 //Tri par fusion 
