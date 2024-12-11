@@ -1,4 +1,4 @@
-#include "../include/dict_ensemble.h"
+#include "dict_ensemble.h"
 
 // Fonction de hachage pour les chaînes de caractères
 unsigned int hash_function(const void *key) {

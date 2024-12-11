@@ -1,4 +1,4 @@
-#include "../include/Ensemble.h"
+#include "Ensemble.h"
 
 // Fonction de création de la table de hachage
 hashset_t hashset_new(int n, unsigned int (*hash_fonction)(const void*) ,int (*key_comparaison)(const void*, const void*),void *(*key_suppresion)(void *),void (*key_print)(void *, FILE *) ) {

@@ -1,5 +1,5 @@
 
-#include "../include/recherche.h"
+#include "recherche.h"
 #include <ctype.h> 
 void remplirdictionnaire(Dictionnaire dict, const char *filename) {
     FILE *file = fopen(filename, "r");

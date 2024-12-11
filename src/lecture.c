@@ -1,5 +1,5 @@
 
-#include "../include/lecture.h"
+#include "lecture.h"
 
 int lecture(FILE* fp, char* mot) {
     char inter[512];

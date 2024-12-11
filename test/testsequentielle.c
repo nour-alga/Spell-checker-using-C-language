@@ -1,13 +1,16 @@
-#include "../include/recherche.h"
+#include "recherche.h"
 #include <time.h> 
 
-int main (){
-        // Début de la mesure du temps
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "Usage: %s <dictionary_file> <text_file>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
     clock_t start_time = clock();
     Dictionnaire dict = createDictionnaire(10, print_word, delete_word, equal_words);
     Dictionnaire mot_deja_affiche = createDictionnaire(10, print_word, delete_word, equal_words);
-    remplirdictionnaire( dict, "../data/dict1.txt");
-    mots_non_appartenant("../data/text1.txt", dict, mot_deja_affiche);
+    remplirdictionnaire( dict, argv[1]);
+    mots_non_appartenant(argv[2], dict, mot_deja_affiche);
    
         // Fin de la mesure du temps
     clock_t end_time = clock();
