@@ -1,4 +1,4 @@
-#include "tableau.h"
+#include "../include/tableau.h"
 Dictionnaire createDictionnaire(size_t initial_size, 
                                 void (*fprint_dict)(void *, FILE *), 
                                 void (*delete_dict)(void *), 
