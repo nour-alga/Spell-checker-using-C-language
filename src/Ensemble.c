@@ -1,4 +1,4 @@
-#include "Ensemble.h"
+#include "../include/Ensemble.h"
 
 // Fonction de création de la table de hachage
 hashset_t hashset_new(int n, unsigned int (*hash_fonction)(const void*) ,int (*key_comparaison)(const void*, const void*),void *(*key_suppresion)(void *),void (*key_print)(void *, FILE *) ) {
@@ -50,7 +50,7 @@ void  redimentionnement(unsigned int factor, hashset_t tab) {
     free(tab->cases); // Libérer l'ancien tableau
     tab->cases = new_data;
     tab->taille = new_taille;
-    printf("redimentionnement de la table de facteur %d avec succes\n" , factor );
+    //printf("redimentionnement de la table de facteur %d avec succes\n" , factor );
 }
 
 // Fonction d'ajout d'un élément dans la table de hachage
@@ -131,3 +131,4 @@ void hashset_printf(hashset_t table) {
         }
     }
 }
+
