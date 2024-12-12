@@ -1,4 +1,4 @@
-#include "../include/dict_ensemble.h"
+#include "dict_ensemble.h"
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,15 +19,15 @@ int filelenght(const char *filename) {
         char *word = buffer;
         int in_word = 0;  // Pour suivre si on est dans un mot ou non
 
-        // Parcourir chaque caractÃƒÂ¨re de la ligne
+        // Parcourir chaque caractère de la ligne
         for (int i = 0; word[i] != '\0'; i++) {
             if (isalpha(word[i])) {  // Si c'est une lettre, on est dans un mot
                 if (!in_word) {
-                    word_count++;  // Nouveau mot trouvÃƒÂ©
+                    word_count++;  // Nouveau mot trouvé
                     in_word = 1;
                 }
             } else {
-                in_word = 0;  // CaractÃƒÂ¨re non alphabÃƒÂ©tique, fin de mot
+                in_word = 0;  // Caractèrere non alphabétique, fin de mot
             }
         }
     }

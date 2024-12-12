@@ -22,6 +22,10 @@ void display_tree(tree_t root, char *buffer, int depth);
 void free_tree(tree_t root);
 int lecture(FILE* fp, char* mot);
 
-int verifTexte(tree_t dictionary, const char *textFilePath);
+int verifTexte(tree_t dictionary, FILE* text_file);
+
+void nombre_noeud(tree_t root, int* compteur);
+
+tree_t charger_arbrek(FILE* dict_fp, int k);
 
 #endif

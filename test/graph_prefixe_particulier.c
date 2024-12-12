@@ -1,0 +1,121 @@
+#include "lexico_particulier.h"
+#include <time.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int filelenght(const char *filename) {
+    FILE *file = fopen(filename, "r");
+    if (!file) {
+        perror("Erreur lors de l'ouverture du fichier");
+        return -1;  // Retourne -1 en cas d'erreur
+    }
+
+    int word_count = 0;
+    char buffer[900];
+
+    // Lire le fichier ligne par ligne
+    while (fgets(buffer, sizeof(buffer), file)) {
+        char *word = buffer;
+        int in_word = 0;  // Pour suivre si on est dans un mot ou non
+
+        // Parcourir chaque caractère de la ligne
+        for (int i = 0; word[i] != '\0'; i++) {
+            if (isalpha(word[i])) {  // Si c'est une lettre, on est dans un mot
+                if (!in_word) {
+                    word_count++;  // Nouveau mot trouvé
+                    in_word = 1;
+                }
+            } else {
+                in_word = 0;  // Caractère non alphabétique, fin de mot
+            }
+        }
+    }
+
+    fclose(file);
+    return word_count;
+}
+
+int main(int argc, char **argv) {
+    clock_t debut, fin, debut1, fin1;
+
+    if (argc != 2 && argc != 3) {
+        printf("Usage : %s fichier_dico [fichier_a_verifier]\n", argv[0]);
+        exit(EXIT_FAILURE);
+    }
+
+    // Nombre de mots dans le dictionnaire
+    int nbwords = filelenght(argv[1]); 
+
+    FILE *ftemps = fopen("temps.dat", "w");
+    if (!ftemps) {
+        perror("Erreur lors de l'ouverture de temps.dat");
+        exit(EXIT_FAILURE);
+    }
+
+    for (int k = nbwords; k > 1; k -= nbwords / 100) {
+        // Charger le dictionnaire
+        FILE* dict_fp = fopen(argv[1], "r");
+        if (!dict_fp) {
+            perror("Erreur : échec d'ouverture du fichier dictionnaire");
+            fclose(ftemps);
+            exit(EXIT_FAILURE);
+        }
+
+        TrieNode* tree = charger_arbre_particulier_k(dict_fp, k);
+        fclose(dict_fp);
+        int compteur = 0;
+        nombre_Node(tree, &compteur);
+        debut = clock();
+        
+        // Taille mémoire réelle en Mo
+        double taille = (double)(compteur * sizeof(struct TrieNode)) / (1024 * 1024);
+
+        // Vérification des mots dans le fichier texte
+        if (argc == 3) {
+            FILE* texte_fp = fopen(argv[2], "r");
+            if (!texte_fp) {
+                perror("Erreur : échec d'ouverture du fichier texte");
+                freeTrie(tree);
+                fclose(ftemps);
+                exit(EXIT_FAILURE);
+            }
+
+            debut1 = clock();
+            verifierTexte(tree, texte_fp);
+            fin1 = clock();
+
+            fclose(texte_fp);
+        } else {
+            debut1 = fin1 = 0; // Pas de vérification si pas de fichier texte
+        }
+
+        fin = clock();
+
+        // Enregistrement des données dans le fichier
+        fprintf(ftemps, "%d %lf %lf\n", k, taille, (double)(fin1 - debut1) / CLOCKS_PER_SEC);
+
+        // Libération du dictionnaire
+        freeTrie(tree);
+    }
+
+    fclose(ftemps);
+
+    // Génération du graphique avec Gnuplot
+    system("gnuplot -p -e \""
+    "set title 'Analyse de l''arbre lexicographique avec partage de suffix';"
+    "set xlabel 'Nombre de mots dans le dictionnaire';"
+    "set ylabel 'Taille (Mo)';"
+    "set y2label 'Temps (s)';"
+    "set ytics nomirror;"
+    "set y2tics;"
+    "set key outside;"
+    "set grid;"
+    "set terminal png size 1280,960;"
+    "set output 'partage_suffixes_analysis.png';"
+    "f(x) = a * x + b; fit f(x) 'temps.dat' u 1:2 via a,b;"
+    "g(x) = c * x + d; fit g(x) 'temps.dat' u 1:3 via c,d;"
+    "plot 'temps.dat' u 1:2 with lines title 'Taille (Mo)', f(x) with lines title 'Fit Taille' axis x1y1, "
+    "'temps.dat' u 1:3 with lines title 'Temps (s)', g(x) with lines title 'Fit Temps' axis x1y2;\"");
+
+    return 0;
+}

@@ -137,12 +137,7 @@ int lecture(FILE* fp, char* mot) {
 
 
 
-int verifTexte(tree_t dictionary, const char *textFilePath) {
-    FILE *text_file = fopen(textFilePath, "r");
-    if (!text_file) {
-        perror("Failed to open text file");
-        return EXIT_FAILURE;
-    }
+int verifTexte(tree_t dictionary, FILE* text_file) {
 
     char word[512];
 
@@ -153,8 +148,35 @@ int verifTexte(tree_t dictionary, const char *textFilePath) {
             printf("%s\n", word);
         }
     }
-
-    fclose(text_file);
-
+    
     return EXIT_SUCCESS;
+}
+
+void nombre_noeud(tree_t root, int* compteur) {
+    if (root == NULL) {
+        return;
+    }
+
+    // Incrémenter le compteur pour le nœud courant
+    (*compteur)++;
+
+    // Compter les nœuds des fils récursivement
+    nombre_noeud(root->sons, compteur);
+
+    // Compter les nœuds des frères récursivement
+    nombre_noeud(root->brothers, compteur);
+}
+
+
+tree_t charger_arbrek(FILE* dict_fp, int k) {
+    tree_t root = NULL;
+    char word[512];
+    int count = 0;
+
+    while (count < k && lecture(dict_fp, word)) {
+        add_word(&root, word);
+        count++;
+    }
+
+    return root;
 }

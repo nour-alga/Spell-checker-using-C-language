@@ -99,13 +99,7 @@ int lecture(FILE* fp, char* mot) {
 }
 
 
-int verifierTexte(TrieNode *dictionary, const char *textFilePath) {
-    FILE *text_file = fopen(textFilePath, "r");
-    if (!text_file) {
-        perror("Failed to open text file");
-        return EXIT_FAILURE;
-    }
-
+int verifierTexte(TrieNode *dictionary, FILE* text_file) {
     char word[512];
 
     // Vérification du texte
@@ -115,13 +109,35 @@ int verifierTexte(TrieNode *dictionary, const char *textFilePath) {
             printf("%s\n", word);
         }
     }
-
-    fclose(text_file);
-
     return EXIT_SUCCESS;
 }
 
+TrieNode* charger_arbre_particulier_k(FILE* dict_fp, int k) {
+    TrieNode* dictionary = createNode();
+    char word[512];
+    int count = 0;
+    while (lecture(dict_fp, word) && count < k) {
+        insert(dictionary, word);
+        count++;
+    }
+    return dictionary;
+}
 
+
+
+void nombre_Node( TrieNode* root, int* compteur) {
+    if (root == NULL) {
+        return;
+    }
+
+    // Incrémenter le compteur pour le nœud courant
+    (*compteur)++;
+
+    // Compter les nœuds des fils récursivement
+    for (int i = 0; i < ALPHABET_SIZE; i++) {
+        nombre_Node(root->children[i], compteur);
+    }
+}
 
 
 // Fonction récursive pour afficher les mots stockés dans le Trie

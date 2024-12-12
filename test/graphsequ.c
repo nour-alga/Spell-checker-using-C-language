@@ -18,15 +18,15 @@ int filelenght(const char *filename) {
         char *word = buffer;
         int in_word = 0;  // Pour suivre si on est dans un mot ou non
 
-        // Parcourir chaque caractÃƒÂ¨re de la ligne
+        // Parcourir chaque caractère de la ligne
         for (int i = 0; word[i] != '\0'; i++) {
             if (isalpha(word[i])) {  // Si c'est une lettre, on est dans un mot
                 if (!in_word) {
-                    word_count++;  // Nouveau mot trouvÃƒÂ©
+                    word_count++;  // Nouveau mot trouvé
                     in_word = 1;
                 }
             } else {
-                in_word = 0;  // CaractÃƒÂ¨re non alphabÃƒÂ©tique, fin de mot
+                in_word = 0;  // Caractère non alphabétique, fin de mot
             }
         }
     }
@@ -65,10 +65,10 @@ int main(int ac, char **av) {
         kremplirdictionnaire(dictionary, av[1], k);
         fin = clock();
 
-        // Taille mÃ©moire en Mo (approximative)
+        // Taille mémoire en Mo (approximative)
         double taille = (double)(dictionary->max_size * sizeof(void *)) / (1024 * 1024);
 
-        // VÃ©rification des mots dans le fichier texte
+        // Vérification des mots dans le fichier texte
         if (ac == 3) {
             Dictionnaire unknown_words = createDictionnaire(100, print_word, delete_word, equal_words);
             if (!unknown_words) {
@@ -84,19 +84,19 @@ int main(int ac, char **av) {
 
             Dictionary_free(unknown_words);
         } else {
-            debut1 = fin1 = 0; // Pas de vÃ©rification si pas de fichier texte
+            debut1 = fin1 = 0; // Pas de vérification si pas de fichier texte
         }
 
-        // Enregistrement des donnÃ©es dans le fichier
+        // Enregistrement des donnees dans le fichier
         fprintf(ftemps, "%d %lf %lf\n", k, taille, (double)(fin1 - debut1) / CLOCKS_PER_SEC);
 
-        // LibÃ©ration du dictionnaire
+        // Libération du dictionnaire
         Dictionary_free(dictionary);
     }
 
     fclose(ftemps);
 
-    // GÃ©nÃ©ration du graphique avec Gnuplot
+    // Génération du graphique avec Gnuplot
     system("gnuplot -p -e \""
            "f(x) = a * x + b; fit f(x) 'temps.dat' u 1:2 via a,b;"
            "set y2range [0:100];"

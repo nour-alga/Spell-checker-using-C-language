@@ -22,10 +22,16 @@ int main(int argc, char *argv[]) {
     }
     fclose(dict_file);
 
+    FILE* texte_fp = fopen(argv[2], "r");
+            if (!texte_fp) {
+                perror("Erreur : échec d'ouverture du fichier texte");
+                freeTrie(dictionary);
+                exit(EXIT_FAILURE);
+            }
     
-    verifierTexte(dictionary, argv[2]);
+    verifierTexte(dictionary, texte_fp);
     
-
+    fclose(texte_fp);
     // Libération de la mémoire
     freeTrie(dictionary);
 

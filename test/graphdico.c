@@ -18,15 +18,15 @@ int filelenght(const char *filename) {
         char *word = buffer;
         int in_word = 0;  // Pour suivre si on est dans un mot ou non
 
-        // Parcourir chaque caractÃ¨re de la ligne
+        // Parcourir chaque caractère de la ligne
         for (int i = 0; word[i] != '\0'; i++) {
             if (isalpha(word[i])) {  // Si c'est une lettre, on est dans un mot
                 if (!in_word) {
-                    word_count++;  // Nouveau mot trouvÃ©
+                    word_count++;  // Nouveau mot trouvé
                     in_word = 1;
                 }
             } else {
-                in_word = 0;  // CaractÃ¨re non alphabÃ©tique, fin de mot
+                in_word = 0;  // Caractère non alphabétique, fin de mot
             }
         }
     }
@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
     }
 
     // Nombre de mots dans le dictionnaire
-    int nbwords = filelenght(argv[1]); // Vous devez implÃ©menter `filelenght`
+    int nbwords = filelenght(argv[1]); 
 
     FILE *ftemps = fopen("temps.dat", "w");
     if (!ftemps) {
@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
         // Charger le dictionnaire
         FILE* dict_fp = fopen(argv[1], "r");
         if (!dict_fp) {
-            perror("Erreur : Ã‰chec d'ouverture du fichier dictionnaire");
+            perror("Erreur : échec d'ouverture du fichier dictionnaire");
             fclose(ftemps);
             exit(EXIT_FAILURE);
         }
@@ -67,14 +67,14 @@ int main(int argc, char **argv) {
 
         debut = clock();
         
-        // Taille mÃ©moire rÃ©elle en Mo
+        // Taille mémoire réelle en Mo
         double taille = (double)(dict->actual_size * sizeof(void *)) / (1024 * 1024);
 
-        // VÃ©rification des mots dans le fichier texte
+        // Vérification des mots dans le fichier texte
         if (argc == 3) {
             FILE* texte_fp = fopen(argv[2], "r");
             if (!texte_fp) {
-                perror("Erreur : Ã‰chec d'ouverture du fichier texte");
+                perror("Erreur : échec d'ouverture du fichier texte");
                 Dictionary_free(dict);
                 fclose(ftemps);
                 exit(EXIT_FAILURE);
@@ -89,21 +89,21 @@ int main(int argc, char **argv) {
             fclose(texte_fp);
             Dictionary_free(mots_deja_affiches);
         } else {
-            debut1 = fin1 = 0; // Pas de vÃ©rification si pas de fichier texte
+            debut1 = fin1 = 0; // Pas de vérification si pas de fichier texte
         }
 
         fin = clock();
 
-        // Enregistrement des donnÃ©es dans le fichier
+        // Enregistrement des données dans le fichier
         fprintf(ftemps, "%d %lf %lf\n", k, taille, (double)(fin1 - debut1) / CLOCKS_PER_SEC);
 
-        // LibÃ©ration du dictionnaire
+        // Libération du dictionnaire
         Dictionary_free(dict);
     }
 
     fclose(ftemps);
 
-    // GÃ©nÃ©ration du graphique avec Gnuplot
+    // Génération du graphique avec Gnuplot
     system("gnuplot -p -e \""
     "set title 'Analyse de l''arbre lexicographique avec partage de suffix';"
     "set xlabel 'Nombre de mots dans le dictionnaire';"

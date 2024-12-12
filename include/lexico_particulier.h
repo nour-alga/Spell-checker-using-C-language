@@ -20,7 +20,11 @@ bool search(TrieNode *root, const char *word);
 void freeTrie(TrieNode *root);
 int lecture(FILE* fp, char* mot);
 
-int verifierTexte(TrieNode *dictionary, const char *textFilePath);
+int verifierTexte(TrieNode *dictionary, FILE* text_file);
+
+TrieNode* charger_arbre_particulier_k(FILE* dict_fp, int k);
+
+void nombre_Node( TrieNode* root, int* compteur);
 
 void displayTrie(TrieNode *root, char *prefix, int depth);
 void printTrie(TrieNode *root);
